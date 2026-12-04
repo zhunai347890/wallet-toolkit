@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from src.wallet_toolkit import AddressBook, AddressEntry, is_valid_address
+from src.wallet_toolkit import AddressBook, AddressEntry, is_valid_address, validate_file
 
 
 ZERO = "0x" + "0" * 40
@@ -33,6 +33,17 @@ class TestAddressBook(unittest.TestCase):
             book.add(AddressEntry(ZERO, "test"))
             out = book.export_csv(str(Path(d) / "addresses.csv"))
             self.assertIn(ZERO, Path(out).read_text(encoding="utf-8"))
+
+
+class TestValidateFile(unittest.TestCase):
+    def test_mixed_addresses(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "addresses.txt"
+            p.write_text(f"{ZERO}\n# comment\n0x1234\n\n{ZERO}\n", encoding="utf-8")
+            result = validate_file(str(p))
+        self.assertEqual(result["valid_count"], 2)
+        self.assertEqual(result["invalid_count"], 1)
+        self.assertEqual(result["valid"], [1, 5])
 
 
 if __name__ == "__main__":

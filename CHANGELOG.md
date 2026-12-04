@@ -3,6 +3,15 @@
 All notable changes to this project are documented here.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) style.
 
+## [0.2.0] - 2026-12-04
+
+### Added
+- `--validate-file` for batch validation with line numbers in the report.
+- Test for batch validation (6 tests total, all passing).
+
+### Fixed
+- README documented batch input that did not exist; feature now implemented.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

@@ -2,7 +2,7 @@
 
 **Read-only wallet address analytics and batch utilities.**
 
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg) ![Status](https://img.shields.io/badge/Status-active-green.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg) ![Tests](https://github.com/zhunai347890/wallet-toolkit/actions/workflows/ci.yml/badge.svg)
 
 > ⚠️ **Safety first / 安全声明**
 > Testnet, owned funds or explicitly authorized environments only. Never commit private keys, mnemonics or API keys.
@@ -24,7 +24,25 @@ Utilities for working with **public addresses**: format validation, address book
 git clone https://github.com/zhunai347890/wallet-toolkit.git
 cd wallet-toolkit
 python src/wallet_toolkit.py --validate 0x0000000000000000000000000000000000000000
+# valid
+
+# Validate a batch of newline-separated addresses
+python src/wallet_toolkit.py --validate-file addresses.txt
 ```
+
+Batch output includes line numbers for invalid entries:
+
+```json
+{
+  "total_lines": 5,
+  "valid": [1, 5],
+  "invalid": [3],
+  "valid_count": 2,
+  "invalid_count": 1
+}
+```
+
+Blank lines and `#` comments are ignored.
 
 ## Configuration
 No credentials required. Optional `OUTPUT_DIR` for exported reports.
