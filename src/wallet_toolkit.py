@@ -5,6 +5,7 @@ import argparse
 import csv
 import json
 import re
+import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -43,8 +44,12 @@ class AddressBook:
 
 
 def validate_file(path: str) -> dict:
-    """Validate newline-separated addresses; returns a summary with line numbers."""
-    lines = Path(path).read_text(encoding="utf-8").splitlines()
+    """Validate newline-separated addresses; returns a summary with line numbers.
+
+    ``utf-8-sig`` strips a leading BOM, which spreadsheet/Windows exports often
+    add. Without it the first address would be reported as invalid.
+    """
+    lines = Path(path).read_text(encoding="utf-8-sig").splitlines()
     valid: list[int] = []
     invalid: list[int] = []
     for i, line in enumerate(lines, 1):
@@ -56,19 +61,30 @@ def validate_file(path: str) -> dict:
             "valid_count": len(valid), "invalid_count": len(invalid)}
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Read-only wallet address utilities")
     parser.add_argument("--validate", help="check a single EVM address")
     parser.add_argument("--validate-file", help="check newline-separated addresses from a file")
-    args = parser.parse_args()
-    if args.validate:
+    args = parser.parse_args(argv)
+    if args.validate is not None:
         print("valid" if is_valid_address(args.validate) else "invalid")
-    elif args.validate_file:
-        result = validate_file(args.validate_file)
+    elif args.validate_file is not None:
+        try:
+            result = validate_file(args.validate_file)
+        except OSError as exc:
+            # Report the reason only: never echo the supplied path (it may be local).
+            print(f"error: cannot read input file ({exc.strerror or 'I/O error'})",
+                  file=sys.stderr)
+            return 2
+        except UnicodeError:
+            print("error: input file is not valid UTF-8", file=sys.stderr)
+            return 2
         print(json.dumps(result, indent=2))
     else:
         print("No action. Try --validate 0x... or --validate-file addresses.txt")
+        return 2
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

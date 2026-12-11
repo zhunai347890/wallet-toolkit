@@ -42,7 +42,19 @@ Batch output includes line numbers for invalid entries:
 }
 ```
 
-Blank lines and `#` comments are ignored.
+Blank lines and `#` comments are ignored. Files with a UTF-8 BOM (common in spreadsheet exports) are accepted; the BOM is stripped before validation.
+
+**Exit codes:** `0` = validation completed, `2` = input file unreadable / not UTF-8 / no action selected. Errors are printed to stderr without echoing the supplied path.
+
+### Address book and CSV export (Python API)
+
+```python
+from src.wallet_toolkit import AddressBook, AddressEntry
+
+book = AddressBook()
+book.add(AddressEntry("0x0000000000000000000000000000000000000000", "example", "11155111"))
+book.export_csv("reports/addresses.csv")
+```
 
 ## Configuration
 No credentials required. Optional `OUTPUT_DIR` for exported reports.
