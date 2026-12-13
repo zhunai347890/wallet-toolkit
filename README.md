@@ -72,5 +72,8 @@ If a tool ever asks for a seed phrase, it is not this one. Never paste secrets i
 Issues and pull requests are welcome. Keep changes small, documented and testnet-safe.
 Read [SECURITY.md](SECURITY.md) before opening a PR.
 
+## Support
+If this tool is useful, voluntary onchain contributions are welcome. Addresses for BTC / TRON / EVM / Solana and network notes: [web3-toolkit/docs/SUPPORT.md](https://github.com/zhunai347890/web3-toolkit/blob/main/docs/SUPPORT.md). Plain transfer only — no signing, no approval.
+
 ## License
 [MIT](LICENSE) © 2026 Zhunai · Onchain Labs
